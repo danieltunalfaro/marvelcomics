@@ -1,4 +1,4 @@
-import type { Personaje } from '../components/PersonajeCard.vue'
+import type { Personaje } from '../interfaces/Personaje'
 
 export const imagePersonajes: Personaje[] = [
   {
@@ -8,6 +8,7 @@ export const imagePersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Spawn Universe',
     poderes: 'Regeneración, manipulación de energía y poderes sobrenaturales',
+    nivelPoder: 5,
     primeraAparicion: 'Spawn #1 (1992)',
     afiliacion: 'Ninguna',
     debilidad: 'Limitaciones de sus poderes sobrenaturales',
@@ -21,6 +22,7 @@ export const imagePersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Invincible Universe',
     poderes: 'Superfuerza, vuelo, resistencia y longevidad',
+    nivelPoder: 4,
     primeraAparicion: 'Invincible #1 (2003)',
     afiliacion: 'Guardians of the Globe',
     debilidad: 'Vulnerabilidad ante enemigos de fuerza similar o superior',
@@ -34,6 +36,7 @@ export const imagePersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Image Universe',
     poderes: 'Superfuerza, regeneración y resistencia sobrehumana',
+    nivelPoder: 4,
     primeraAparicion: 'The Savage Dragon #1 (1993)',
     afiliacion: 'Chicago Police Department',
     debilidad: 'Vulnerabilidad ante enemigos extremadamente poderosos',
@@ -47,6 +50,7 @@ export const imagePersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Top Cow Universe',
     poderes: 'Armadura sobrenatural, manipulación de energía y regeneración',
+    nivelPoder: 4,
     primeraAparicion: 'Witchblade #1 (1995)',
     afiliacion: 'Ninguna',
     debilidad: 'Dependencia de la Witchblade y sus condiciones sobrenaturales',
@@ -60,6 +64,7 @@ export const imagePersonajes: Personaje[] = [
     categoria: 'Villano',
     universo: 'Top Cow Universe',
     poderes: 'Manipulación de oscuridad, invocación de criaturas y regeneración',
+    nivelPoder: 5,
     primeraAparicion: 'The Darkness #1 (1996)',
     afiliacion: 'Familia Franchetti',
     debilidad: 'La luz intensa y las limitaciones de sus poderes',
@@ -73,6 +78,7 @@ export const imagePersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Massive-Verse',
     poderes: 'Manipulación de energía, vuelo y fuerza sobrehumana',
+    nivelPoder: 4,
     primeraAparicion: 'Radiant Black #1 (2021)',
     afiliacion: 'Radiants',
     debilidad: 'Control y dominio de sus poderes',

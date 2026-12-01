@@ -1,4 +1,4 @@
-import type { Personaje } from '../components/PersonajeCard.vue'
+import type { Personaje } from '../interfaces/Personaje'
 
 export const dcPersonajes: Personaje[] = [
   {
@@ -8,6 +8,7 @@ export const dcPersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Tierra-0',
     poderes: 'Inteligencia, combate y tecnología avanzada',
+    nivelPoder: 3,
     primeraAparicion: 'Detective Comics #27 (1939)',
     afiliacion: 'Justice League y Bat-Family',
     debilidad: 'Límites físicos humanos',
@@ -21,6 +22,7 @@ export const dcPersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Tierra-0',
     poderes: 'Superfuerza, vuelo, visión calorífica y supervelocidad',
+    nivelPoder: 5,
     primeraAparicion: 'Action Comics #1 (1938)',
     afiliacion: 'Justice League',
     debilidad: 'Kryptonita y magia',
@@ -34,6 +36,7 @@ export const dcPersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Tierra-0',
     poderes: 'Superfuerza, velocidad, resistencia y habilidades de combate',
+    nivelPoder: 5,
     primeraAparicion: 'All Star Comics #8 (1941)',
     afiliacion: 'Justice League y Amazonas',
     debilidad: 'Vulnerabilidad a determinadas armas y magia',
@@ -47,6 +50,7 @@ export const dcPersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Tierra-0',
     poderes: 'Supervelocidad, viaje temporal y conexión con la Fuerza de la Velocidad',
+    nivelPoder: 5,
     primeraAparicion: 'Showcase #4 (1956)',
     afiliacion: 'Justice League',
     debilidad: 'Dependencia de la Fuerza de la Velocidad',
@@ -60,6 +64,7 @@ export const dcPersonajes: Personaje[] = [
     categoria: 'Villano',
     universo: 'Tierra-0',
     poderes: 'Inteligencia criminal, manipulación y conocimientos químicos',
+    nivelPoder: 1,
     primeraAparicion: 'Batman #1 (1940)',
     afiliacion: 'Ninguna',
     debilidad: 'Inestabilidad psicológica y obsesión con Batman',
@@ -73,6 +78,7 @@ export const dcPersonajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Tierra-0',
     poderes: 'Fuerza sobrehumana, respiración submarina y comunicación con la vida marina',
+    nivelPoder: 4,
     primeraAparicion: 'More Fun Comics #73 (1941)',
     afiliacion: 'Justice League y Atlantis',
     debilidad: 'Dependencia de condiciones acuáticas para mantener su máximo rendimiento',

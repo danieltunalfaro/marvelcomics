@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import {
   carrito,
   eliminarDelCarrito,
   vaciarCarrito
 } from '../constants/carrito';
+
+const mostrarPopup = ref(false)
 
 const comicsCarrito = computed(() => {
   const agrupados = new Map();
@@ -36,6 +38,19 @@ const cantidadTotal = computed(() => {
 
 function quitarComic(id: number) {
   eliminarDelCarrito(id);
+}
+
+function finalizarCompra() {
+  if (carrito.value.length === 0) {
+    return
+  }
+
+  vaciarCarrito()
+  mostrarPopup.value = true
+}
+
+function cerrarPopup() {
+  mostrarPopup.value = false
 }
 </script>
 
@@ -135,13 +150,43 @@ function quitarComic(id: number) {
           Vaciar carrito
         </button>
 
-        <button class="btn-comprar">
+        <button
+          class="btn-comprar"
+          @click="finalizarCompra"
+        >
           Finalizar compra
         </button>
 
       </div>
 
     </div>
+
+    <!-- POPUP DE COMPRA EXITOSA -->
+<div v-if="mostrarPopup" class="popup-fondo">
+
+  <div class="popup-compra">
+
+    <div class="popup-icono">
+      ✓
+    </div>
+
+    <h2>¡Gracias por su compra!</h2>
+
+    <p>
+      Tu compra se ha realizado correctamente.
+      ¡Esperamos que disfrutes tus cómics!
+    </p>
+
+    <button
+      class="btn-popup"
+      @click="cerrarPopup"
+    >
+      Aceptar
+    </button>
+
+  </div>
+
+</div>
 
   </div>
 </template>
@@ -319,6 +364,94 @@ function quitarComic(id: number) {
 
 .btn-comprar:hover {
   background-color: #b71c1c;
+}
+
+/* Fondo del popup */
+.popup-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Ventana */
+.popup-compra {
+  width: 100%;
+  max-width: 420px;
+  background-color: #181818;
+  border: 1px solid #444;
+  border-top: 4px solid #e62429;
+  border-radius: 12px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+  animation: aparecer 0.3s ease;
+}
+
+/* Icono de éxito */
+.popup-icono {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background-color: #e62429;
+  color: white;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Texto */
+.popup-compra h2 {
+  color: #e62429;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.popup-compra p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* Botón */
+.btn-popup {
+  width: 100%;
+  padding: 13px;
+  background-color: #e62429;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-popup:hover {
+  background-color: #b71c1c;
+}
+
+/* Animación */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @media (max-width: 800px) {

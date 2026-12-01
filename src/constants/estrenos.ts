@@ -4,7 +4,7 @@ export const estrenos = [
         autor: 'Francesco Francavilla',
         editorial: 'DC Comics',
         fechaestreno: '2026-11-16',
-        imagen: '',
+        imagen: 'https://bottleneckgallery.com/cdn/shop/files/0926DC0047.jpg?v=1789659678',
         precio: 89,
     },
     {
@@ -12,7 +12,7 @@ export const estrenos = [
         autor: 'Bjorn Barends',
         editorial: 'Image Comics',
         fechaestreno: '2026-11-16',
-        imagen: '',
+        imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJTwIJYpH5JdVnzYG3v5_3THu-af24dYG50i488lRB9KSV2NAT9NN2104&s=10',
         precio: 109,
     },
     {
@@ -20,7 +20,7 @@ export const estrenos = [
         autor: 'Nickolej Villiger',
         editorial: 'Image Comics',
         fechaestreno: '2026-11-19',
-        imagen: '',
+        imagen: 'https://s3.amazonaws.com/comicgeeks/comics/covers/medium-7060102.jpg?1792813602',
         precio: 69,
     },
     {
@@ -28,7 +28,7 @@ export const estrenos = [
         autor: 'Paco Medina',
         editorial: 'Marvel Comics',
         fechaestreno: '2026-11-23',
-        imagen: '',
+        imagen: 'https://ink-power-shop.s3.eu-north-1.amazonaws.com/curation-cover-variant_01M3NVVW7AMZ9RWYCBG8XTFWJX-1319c74985a9-01M773GZD32PAEDNRGW3SQTYRY.jpg',
         precio: 89,
     },
     {
@@ -36,7 +36,7 @@ export const estrenos = [
         autor: 'Matthew Rosenberg',
         editorial: 'Image Comics',
         fechaestreno: '2026-12-02',
-        imagen: '',
+        imagen: 'https://imagecomics.com/files/releases/spawn-381-CVRA.jpg',
         precio: 89,
     },
     {
@@ -44,7 +44,7 @@ export const estrenos = [
         autor: 'Michael Walsh',
         editorial: 'DC Comics',
         fechaestreno: '2026-12-02',
-        imagen: '',
+        imagen: 'https://s3.amazonaws.com/comicgeeks/comics/covers/medium-1727131.jpg',
         precio: 89,
     },
     {
@@ -52,7 +52,7 @@ export const estrenos = [
         autor: 'Scott Snyder',
         editorial: 'DC Comics',
         fechaestreno: '2026-12-02',
-        imagen: '',
+        imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUhFEu19zxnV7CrNNx2q5jfdEEu4DedWOZj6I1aKCoyCVp5T81gXYI7hli&s=10',
         precio: 99,
     },
     {
@@ -60,7 +60,7 @@ export const estrenos = [
         autor: 'Joe Kelly',
         editorial: 'Marvel Comics',
         fechaestreno: '2026-12-09',
-        imagen: '',
+        imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0BDgrk1AJZLWM1hlY0ISMIH0xFUHRu9GmQzK7NkYbZTroohrmHoitNdw&s=10',
         precio: 89,
     },
     {
@@ -68,7 +68,7 @@ export const estrenos = [
         autor: 'James Tynion IV',
         editorial: 'Image Comics',
         fechaestreno: '2026-12-09',
-        imagen: '',
+        imagen: 'https://imagecomics.com/files/releases/the-department-of-truth-40-cvr-a-martin-simmonds-CVRA.jpg',
         precio: 99,
     },
     {
@@ -76,15 +76,15 @@ export const estrenos = [
         autor: 'Christos Gage',
         editorial: 'Marvel Comics',
         fechaestreno: '2026-12-09',
-        imagen: '',
+        imagen: 'https://m.media-amazon.com/images/I/81NRrrzD2qL._UF1000,1000_QL80_.jpg',
         precio: 89,
     },
     {
-        titulo: 'The Darkness vs. The Magdalena #1',
-        autor: 'Marc Silvestri, Matt Hawkins y Ryan Cady',
-        editorial: 'Image Comics',
+        titulo: 'Absolute Justice',
+        autor: 'Jason Aaron',
+        editorial: 'DC Comics',
         fechaestreno: '2026-12-16',
-        imagen: '',
+        imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRDQDdEfTF547V1dZuDTLyBK2QR8jGq_Mk2hnoMPkcysqKvrtzkXv7Fuok&s=10',
         precio: 109,
     },
     {
@@ -92,7 +92,7 @@ export const estrenos = [
         autor: 'Matt Fraction',
         editorial: 'DC Comics',
         fechaestreno: '2026-12-02',
-        imagen: '',
+        imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT9HCjH3lEtVkDJclERCKFBu1BlrP_bN2pkLYqw8QVnw&s',
         precio: 99,
     },
     {
@@ -100,15 +100,15 @@ export const estrenos = [
         autor: 'Joe Whiteford y Zoe Thorogood',
         editorial: 'Image Comics',
         fechaestreno: '2026-12-23',
-        imagen: '',
+        imagen: 'https://imagecomics.com/files/releases/vampire-on-aisle-6-1-cvr-a-IMG2609B3.jpg',
         precio: 89,
     },
     {
-        titulo: 'Fantastic Four: Incursions #1',
-        autor: 'Ethan S. Parker y Griffin Sheridan',
+        titulo: 'Avengers #2',
+        autor: 'Chip Zdarsky',
         editorial: 'Marvel Comics',
         fechaestreno: '2026-12-23',
-        imagen: '',
+        imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLV0e8JczZlt2BN8qOG5U3bK4zK4GNr0oIe60ltv9cfm9ju_zP9nETzEk&s=10',
         precio: 89,
     },
 ]

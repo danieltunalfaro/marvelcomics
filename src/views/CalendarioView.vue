@@ -15,6 +15,15 @@ import '@fullcalendar/vue3/themes/classic/palette.css'
 
 import { estrenos } from '../constants/estrenos'
 
+type EventDidMountInfo = {
+  event: {
+    extendedProps: {
+      color?: string
+    }
+  }
+  el: HTMLElement
+}
+
 const eventoSeleccionado = ref<{
   titulo: string
   editorial: string
@@ -125,8 +134,8 @@ const opcionesCalendario = {
 
   eventClick: seleccionarEvento,
 
-    eventDidMount(info) {
-    const color = info.event.extendedProps.color
+    eventDidMount(info: EventDidMountInfo) {
+    const color = info.event.extendedProps.color ?? '#3788d8'
 
     info.el.style.setProperty('background-color', color, 'important')
     info.el.style.setProperty('border-color', color, 'important')

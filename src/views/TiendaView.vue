@@ -1,20 +1,27 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
-import { comics } from '../constants/comics';
-import { agregarAlCarrito } from '../constants/carrito';
+import { useRouter } from 'vue-router'
+import { comics } from '../constants/comics'
+import { agregarAlCarrito } from '../constants/carrito'
+import { useSesion } from '../composables/useSesion'
 
-const carrito = ref<typeof comics>([]);
+const router = useRouter()
 
-const cantidadCarrito = computed(() => {
-  return carrito.value.length;
-});
+const { sesionIniciada } = useSesion()
 
-const totalCompra = computed(() => {
-  return carrito.value.reduce((total, comic) => {
-    return total + comic.precio;
-  }, 0);
-});
+const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
+  agregarAlCarrito(comic)
+
+  if (!sesionIniciada.value) {
+    const loginSolicitado = sessionStorage.getItem('loginTienda')
+
+    if (!loginSolicitado) {
+      sessionStorage.setItem('loginTienda', 'true')
+      router.push('/login')
+    }
+  }
+}
 </script>
+
 
 <template>
   <div class="tienda">
@@ -69,9 +76,14 @@ const totalCompra = computed(() => {
 
             <h3>${{ comic.precio }} MXN</h3>
 
-            <button @click="agregarAlCarrito(comic)">
-              Añadir al carrito
-            </button>
+
+              <button
+                type="button"
+                @click="manejarAgregarAlCarrito(comic)"
+              >
+                Añadir al carrito
+              </button>
+
 
           </div>
 
@@ -211,9 +223,10 @@ const totalCompra = computed(() => {
   background-color: #e62429;
   color: white;
   border: none;
-  padding: 12px;
+  padding: 12px 8px;
   border-radius: 6px;
   font-weight: bold;
+  font-size: 13px;
   cursor: pointer;
   transition: background-color 0.3s;
 }

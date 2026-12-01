@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import PersonajeCard, {
-  type Personaje
-} from './PersonajeCard.vue'
+import PersonajeCard from './PersonajeCard.vue'
+import type { Personaje } from '../interfaces/Personaje'
 
 defineProps<{
   personajes: Personaje[]
@@ -17,27 +16,39 @@ const categorias = ['Todos', 'Héroe', 'Villano']
 </script>
 
 <template>
-  <section id="catalogo" class="section">
+  <section id="catalogo" class="catalogo-section">
+
+    <!-- ENCABEZADO -->
     <div class="section-heading">
-      <h2 class="eyebrow">CATÁLOGO</h2>
+      <span class="section-label">DESCUBRE SUS HISTORIAS</span>
+
+      <h2>EXPLORA LOS PERSONAJES</h2>
+
       <p>
-        Selecciona un personaje para consultar sus principales características.
+        Selecciona un personaje para consultar sus poderes,
+        habilidades y principales características.
       </p>
     </div>
 
-    <div class="filters">
-      <button
-        v-for="categoria in categorias"
-        :key="categoria"
-        class="filter-btn"
-        :class="{ selected: categoriaActual === categoria }"
-        @click="emit('cambiarCategoria', categoria)"
-      >
-        {{ categoria }}
-      </button>
+    <!-- FILTROS -->
+    <div class="filters-container">
+      <span class="filters-title">FILTRAR POR CATEGORÍA</span>
+
+      <div class="filters">
+        <button
+          v-for="categoria in categorias"
+          :key="categoria"
+          class="filter-btn"
+          :class="{ selected: categoriaActual === categoria }"
+          @click="emit('cambiarCategoria', categoria)"
+        >
+          {{ categoria }}
+        </button>
+      </div>
     </div>
 
-    <div class="character-grid">
+    <!-- TARJETAS -->
+    <div v-if="personajes.length > 0" class="character-grid">
       <PersonajeCard
         v-for="personaje in personajes"
         :key="personaje.id"
@@ -45,79 +56,160 @@ const categorias = ['Todos', 'Héroe', 'Villano']
         @select="emit('seleccionar', $event)"
       />
     </div>
+
+    <!-- SIN RESULTADOS -->
+    <div v-else class="sin-resultados">
+      <span>NO HAY PERSONAJES DISPONIBLES</span>
+      <p>Intenta seleccionar otra categoría.</p>
+    </div>
+
   </section>
 </template>
 
 <style scoped>
-.section {
-  padding: 100px 8vw;
+.catalogo-section {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 0 60px;
 }
 
+/* ENCABEZADO */
 .section-heading {
   max-width: 650px;
-  margin-bottom: 45px;
+  margin-bottom: 40px;
 }
 
-.section-heading h2 {
-  margin: 8px 0 10px;
-}
-
-.eyebrow {
-  color: var(--red);
-  font-size: 11px;
+.section-label {
+  color: var(--red, #e62429);
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 2.5px;
 }
 
+.section-heading h2 {
+  margin: 10px 0 12px;
+  color: white;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
 .section-heading p {
-  color: var(--gray);
-  line-height: 1.7;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* FILTROS */
+.filters-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding: 18px 20px;
+  background: #141414;
+  border: 1px solid #292929;
+}
+
+.filters-title {
+  color: #888;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
 .filters {
   display: flex;
   gap: 8px;
-  margin-bottom: 25px;
   flex-wrap: wrap;
 }
 
 .filter-btn {
-  padding: 9px 14px;
+  padding: 9px 17px;
   background: transparent;
   color: #aaa;
   border: 1px solid #333;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
+  transition: .3s;
 }
 
 .filter-btn.selected,
 .filter-btn:hover {
   color: #fff;
-  border-color: var(--red);
-  background: rgba(230, 36, 41, 0.08);
+  border-color: var(--red, #e62429);
+  background: rgba(230, 36, 41, 0.12);
 }
 
+/* CUADRÍCULA */
 .character-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 25px;
 }
 
-@media (max-width: 900px) {
+/* SIN RESULTADOS */
+.sin-resultados {
+  padding: 60px 20px;
+  text-align: center;
+  background: #141414;
+  border: 1px solid #292929;
+}
+
+.sin-resultados span {
+  color: var(--red, #e62429);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.sin-resultados p {
+  color: #888;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
   .character-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
-@media (max-width: 620px) {
-  .section {
-    padding: 70px 6vw;
+@media (max-width: 650px) {
+  .catalogo-section {
+    padding: 10px 0 40px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .filters-container {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filter-btn {
+    flex: 1;
+    padding: 10px;
   }
 
   .character-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 </style>

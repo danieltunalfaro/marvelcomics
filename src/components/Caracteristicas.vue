@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import type { Personaje } from './PersonajeCard.vue';
+import type { Personaje } from '../interfaces/Personaje'
 
 defineProps<{
   personaje: Personaje | null
-}>();
+}>()
 
 const emit = defineEmits<{
   (e: 'cerrar'): void
-  (e: 'verMultimedia'): void
-}>();
+}>()
 </script>
 
 <template>
@@ -71,10 +70,6 @@ const emit = defineEmits<{
         </div>
 
         <div class="botones">
-          <button @click="emit('verMultimedia')">
-            Ver mejores cómics
-          </button>
-
           <button class="btn-cerrar" @click="emit('cerrar')">
             Regresar al catálogo
           </button>

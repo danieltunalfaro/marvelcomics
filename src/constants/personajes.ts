@@ -1,4 +1,4 @@
-import type { Personaje } from '../components/PersonajeCard.vue'
+import type { Personaje } from '../interfaces/Personaje'
 
 import spiderman from '../assets/spiderman.jpg'
 import venom from '../assets/venom.jpg'
@@ -15,6 +15,7 @@ export const personajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Tierra-616',
     poderes: 'Fuerza, agilidad, sentido arácnido',
+    nivelPoder: 2,
     primeraAparicion: 'Amazing Fantasy #15 (1962)',
     afiliacion: 'Avengers',
     debilidad: 'Agotamiento y vulnerabilidad física',
@@ -28,6 +29,7 @@ export const personajes: Personaje[] = [
     categoria: 'Villano',
     universo: 'Tierra-616',
     poderes: 'Fuerza, agilidad y telarañas',
+    nivelPoder: 3,
     primeraAparicion: 'The Amazing Spider-Man #300 (1988)',
     afiliacion: 'Ninguna',
     debilidad: 'Sonido y fuego',
@@ -41,6 +43,7 @@ export const personajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Tierra-616',
     poderes: 'Fuerza, resistencia y regeneración',
+    nivelPoder: 5,
     primeraAparicion: 'The Incredible Hulk #1 (1962)',
     afiliacion: 'Avengers',
     debilidad: 'Control emocional',
@@ -54,6 +57,7 @@ export const personajes: Personaje[] = [
     categoria: 'Héroe',
     universo: 'Tierra-616',
     poderes: 'Fuerza, longevidad y control del rayo',
+    nivelPoder: 5,
     primeraAparicion: 'Journey into Mystery #83 (1962)',
     afiliacion: 'Avengers',
     debilidad: 'Conflictos emocionales y límites mágicos',
@@ -67,6 +71,7 @@ export const personajes: Personaje[] = [
     categoria: 'Villano',
     universo: 'Tierra-616',
     poderes: 'Inteligencia, tecnología y poderes mágicos',
+    nivelPoder: 4,
     primeraAparicion: 'Fantastic Four #53 (1964)',
     afiliacion: 'Ninguna',
     debilidad: 'Arrogancia y dependencia de sus máquinas',
@@ -80,6 +85,7 @@ export const personajes: Personaje[] = [
     categoria: 'Villano',
     universo: 'Tierra-616',
     poderes: 'Fuerza, resistencia y manipulación de energía',
+    nivelPoder: 5,
     primeraAparicion: 'Iron Man Vol. 1 #55',
     afiliacion: 'Ninguna',
     debilidad: 'Obsesión por la muerte y la búsqueda de las Gemas del Infinito',
