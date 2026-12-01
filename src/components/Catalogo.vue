@@ -18,7 +18,7 @@ const categorias = ['Todos', 'Héroe', 'Villano']
 <template>
   <section id="catalogo" class="catalogo-section">
 
-    <!-- ENCABEZADO -->
+
     <div class="section-heading">
       <span class="section-label">DESCUBRE SUS HISTORIAS</span>
 
@@ -30,7 +30,7 @@ const categorias = ['Todos', 'Héroe', 'Villano']
       </p>
     </div>
 
-    <!-- FILTROS -->
+
     <div class="filters-container">
       <span class="filters-title">FILTRAR POR CATEGORÍA</span>
 
@@ -47,7 +47,7 @@ const categorias = ['Todos', 'Héroe', 'Villano']
       </div>
     </div>
 
-    <!-- TARJETAS -->
+
     <div v-if="personajes.length > 0" class="character-grid">
       <PersonajeCard
         v-for="personaje in personajes"
@@ -57,7 +57,7 @@ const categorias = ['Todos', 'Héroe', 'Villano']
       />
     </div>
 
-    <!-- SIN RESULTADOS -->
+
     <div v-else class="sin-resultados">
       <span>NO HAY PERSONAJES DISPONIBLES</span>
       <p>Intenta seleccionar otra categoría.</p>
@@ -74,7 +74,7 @@ const categorias = ['Todos', 'Héroe', 'Villano']
   padding: 20px 0 60px;
 }
 
-/* ENCABEZADO */
+
 .section-heading {
   max-width: 650px;
   margin-bottom: 40px;
@@ -101,7 +101,7 @@ const categorias = ['Todos', 'Héroe', 'Villano']
   margin: 0;
 }
 
-/* FILTROS */
+
 .filters-container {
   display: flex;
   align-items: center;
@@ -146,14 +146,14 @@ const categorias = ['Todos', 'Héroe', 'Villano']
   background: rgba(230, 36, 41, 0.12);
 }
 
-/* CUADRÍCULA */
+
 .character-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
 
-/* SIN RESULTADOS */
+
 .sin-resultados {
   padding: 60px 20px;
   text-align: center;
@@ -174,7 +174,7 @@ const categorias = ['Todos', 'Héroe', 'Villano']
   margin-top: 10px;
 }
 
-/* RESPONSIVE */
+
 @media (max-width: 1000px) {
   .character-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

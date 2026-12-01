@@ -104,7 +104,7 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   color: white;
 }
 
-/* Encabezado */
+
 .encabezado {
   display: flex;
   justify-content: space-between;
@@ -124,7 +124,7 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   margin: 0;
 }
 
-/* Carrito */
+
 .carrito {
   display: flex;
   align-items: center;
@@ -145,14 +145,14 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   margin: 5px 0;
 }
 
-/* Catálogo */
+
 .catalogo-tienda {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
 
-/* Tarjeta del cómic */
+
 .comic-card {
   background-color: #181818;
   border: 1px solid #333;
@@ -168,7 +168,7 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   border-color: #e62429;
 }
 
-/* Imagen */
+
 .comic-imagen {
   width: 100%;
   height: 350px;
@@ -181,7 +181,7 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   object-fit: contain;
 }
 
-/* Información */
+
 .comic-informacion {
   padding: 20px;
   display: flex;
@@ -206,7 +206,7 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   color: white;
 }
 
-/* Pie de tarjeta */
+
 .comic-pie {
   margin-top: auto;
   padding-top: 20px;
@@ -235,7 +235,7 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   background-color: #b71c1c;
 }
 
-/* Diseño responsivo */
+
 @media (max-width: 900px) {
   .catalogo-tienda {
     grid-template-columns: repeat(2, minmax(0, 1fr));

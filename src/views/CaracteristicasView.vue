@@ -11,14 +11,14 @@ import { imagePersonajes } from '../constants/imagePersonajes';
 const route = useRoute();
 const router = useRouter();
 
-// Unir los personajes de las tres compañías
+
 const todosLosPersonajes = [
   ...personajes,
   ...dcPersonajes,
   ...imagePersonajes
 ];
 
-// Buscar el personaje seleccionado
+
 const personaje = computed(() => {
   const nombre = route.query.personaje;
 
@@ -31,7 +31,7 @@ const personaje = computed(() => {
   ) || null;
 });
 
-// Regresar al catálogo
+
 function cerrarFicha() {
   router.push({
     path: '/catalogo',
@@ -41,7 +41,7 @@ function cerrarFicha() {
   });
 }
 
-// Identificar la compañía del personaje
+
 function obtenerCompania() {
   if (personajes.some(p => p.nombre === personaje.value?.nombre)) {
     return 'marvel';
@@ -58,7 +58,7 @@ function obtenerCompania() {
   return 'marvel';
 }
 
-// Ir a Multimedia conservando el personaje seleccionado
+
 function irAMultimedia() {
   router.push({
     path: '/multimedia',

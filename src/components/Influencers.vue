@@ -5,7 +5,7 @@ import { influencers } from '../constants/influencers'
 <template>
   <div class="influencers-view">
 
-    <!-- ENCABEZADO -->
+
     <div class="encabezado">
       <div>
         <h1>Creadores de contenido</h1>
@@ -16,7 +16,7 @@ import { influencers } from '../constants/influencers'
       </div>
     </div>
 
-    <!-- CATÁLOGO DE INFLUENCERS -->
+
     <div class="catalogo-influencers">
 
       <div
@@ -25,7 +25,7 @@ import { influencers } from '../constants/influencers'
         class="influencer-card"
       >
 
-        <!-- IMAGEN -->
+
         <div class="influencer-imagen">
           <img
             :src="influencer.imagen"
@@ -33,7 +33,7 @@ import { influencers } from '../constants/influencers'
           />
         </div>
 
-        <!-- INFORMACIÓN -->
+
         <div class="influencer-informacion">
 
           <h2>{{ influencer.nombre }}</h2>
@@ -62,7 +62,7 @@ import { influencers } from '../constants/influencers'
 </template>
 
 <style scoped>
-/* CONTENEDOR PRINCIPAL */
+
 
 .influencers-view {
   max-width: 1200px;
@@ -71,7 +71,7 @@ import { influencers } from '../constants/influencers'
   color: white;
 }
 
-/* ENCABEZADO */
+
 
 .encabezado {
   display: flex;
@@ -93,7 +93,7 @@ import { influencers } from '../constants/influencers'
   line-height: 1.6;
 }
 
-/* CATÁLOGO */
+
 
 .catalogo-influencers {
   display: grid;
@@ -101,7 +101,7 @@ import { influencers } from '../constants/influencers'
   gap: 25px;
 }
 
-/* TARJETAS */
+
 
 .influencer-card {
   background-color: #181818;
@@ -118,7 +118,7 @@ import { influencers } from '../constants/influencers'
   border-color: #e62429;
 }
 
-/* IMAGEN */
+
 
 .influencer-imagen {
   width: 100%;
@@ -139,7 +139,7 @@ import { influencers } from '../constants/influencers'
   border: 2px solid #444;
 }
 
-/* INFORMACIÓN */
+
 
 .influencer-informacion {
   padding: 20px;
@@ -161,7 +161,7 @@ import { influencers } from '../constants/influencers'
   line-height: 1.6;
 }
 
-/* PIE DE TARJETA */
+
 
 .influencer-pie {
   margin-top: auto;
@@ -189,7 +189,7 @@ import { influencers } from '../constants/influencers'
   background-color: #b71c1c;
 }
 
-/* DISEÑO RESPONSIVO */
+
 
 @media (max-width: 900px) {
   .catalogo-influencers {

@@ -1,5 +1,6 @@
 export const estrenos = [
     {
+        id: 1,
         titulo: 'Absolute Batman Beyond: Ark M #1',
         autor: 'Francesco Francavilla',
         editorial: 'DC Comics',
@@ -8,6 +9,7 @@ export const estrenos = [
         precio: 89,
     },
     {
+        id: 2,
         titulo: 'Darkness vs The Magdalena #1',
         autor: 'Bjorn Barends',
         editorial: 'Image Comics',
@@ -16,6 +18,7 @@ export const estrenos = [
         precio: 109,
     },
     {
+        id: 3,
         titulo: 'Forgotten Five #1',
         autor: 'Nickolej Villiger',
         editorial: 'Image Comics',
@@ -24,6 +27,7 @@ export const estrenos = [
         precio: 69,
     },
     {
+        id: 4,
         titulo: 'Fantastic Four: Incursions #1',
         autor: 'Paco Medina',
         editorial: 'Marvel Comics',
@@ -32,6 +36,7 @@ export const estrenos = [
         precio: 89,
     },
     {
+        id: 5,
         titulo: 'Spawn #381',
         autor: 'Matthew Rosenberg',
         editorial: 'Image Comics',
@@ -40,6 +45,7 @@ export const estrenos = [
         precio: 89,
     },
     {
+        id: 6,
         titulo: 'Jonah Hex & The Shadow of Death #3',
         autor: 'Michael Walsh',
         editorial: 'DC Comics',
@@ -48,6 +54,7 @@ export const estrenos = [
         precio: 89,
     },
     {
+        id: 7,
         titulo: 'Absolute Superman #26',
         autor: 'Scott Snyder',
         editorial: 'DC Comics',
@@ -56,6 +63,7 @@ export const estrenos = [
         precio: 99,
     },
     {
+        id: 8,
         titulo: 'Amazing Spider-Man #1005',
         autor: 'Joe Kelly',
         editorial: 'Marvel Comics',
@@ -64,6 +72,7 @@ export const estrenos = [
         precio: 89,
     },
     {
+        id: 9,
         titulo: 'The Department of Truth #40',
         autor: 'James Tynion IV',
         editorial: 'Image Comics',
@@ -72,6 +81,7 @@ export const estrenos = [
         precio: 99,
     },
     {
+        id: 10,
         titulo: 'Your Friendly Neighborhood Spider-Man #1',
         autor: 'Christos Gage',
         editorial: 'Marvel Comics',
@@ -80,6 +90,7 @@ export const estrenos = [
         precio: 89,
     },
     {
+        id: 12,
         titulo: 'Absolute Justice',
         autor: 'Jason Aaron',
         editorial: 'DC Comics',
@@ -88,6 +99,7 @@ export const estrenos = [
         precio: 109,
     },
     {
+        id: 13,
         titulo: 'Batman #16',
         autor: 'Matt Fraction',
         editorial: 'DC Comics',
@@ -96,6 +108,7 @@ export const estrenos = [
         precio: 99,
     },
     {
+        id: 14,
         titulo: 'Vampire on Aisle 6 #1',
         autor: 'Joe Whiteford y Zoe Thorogood',
         editorial: 'Image Comics',
@@ -104,6 +117,7 @@ export const estrenos = [
         precio: 89,
     },
     {
+        id: 15,
         titulo: 'Avengers #2',
         autor: 'Chip Zdarsky',
         editorial: 'Marvel Comics',

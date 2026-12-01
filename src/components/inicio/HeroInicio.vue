@@ -43,24 +43,24 @@
       </div>
     </div>
 
-    <!--
-    <div class="hero-decoration">
-      <div class="tarjeta-hero tarjeta-roja">
-        <span class="texto-pequeno">HEROES</span>
-        <h2>UNITED</h2>
-      </div>
 
-      <div class="tarjeta-hero tarjeta-azul">
-        <span class="texto-pequeno">THE WORLD</span>
-        <h2>NEEDS<br />HEROES</h2>
-      </div>
 
-      <div class="tarjeta-hero tarjeta-naranja">
-        <span class="texto-pequeno">LEGENDS</span>
-        <h2>NEVER<br />DIE</h2>
-      </div>
-    </div>
-    -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </div>
 </template>
 
@@ -181,7 +181,7 @@
   letter-spacing: 1.5px;
 }
 
-/* TARJETAS DECORATIVAS */
+
 
 .hero-decoration {
   width: 380px;
@@ -245,7 +245,7 @@
   overflow-wrap: anywhere;
 }
 
-/* RESPONSIVE */
+
 
 @media (max-width: 1000px) {
   .hero {

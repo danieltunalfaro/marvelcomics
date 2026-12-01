@@ -13,14 +13,14 @@ const router = useRouter();
 
 const categoriaActual = ref('Todos');
 
-// Identificar la compañía seleccionada
+
 const compania = computed(() => {
   return typeof route.query.compania === 'string'
     ? route.query.compania
     : 'marvel';
 });
 
-// Seleccionar los personajes de la compañía
+
 const personajesCompania = computed(() => {
   switch (compania.value) {
     case 'dc':
@@ -34,7 +34,7 @@ const personajesCompania = computed(() => {
   }
 });
 
-// Filtrar los personajes por categoría
+
 const personajesFiltrados = computed(() => {
   if (categoriaActual.value === 'Todos') {
     return personajesCompania.value;
@@ -45,7 +45,7 @@ const personajesFiltrados = computed(() => {
   );
 });
 
-// Abrir las características del personaje
+
 function seleccionarPersonaje(personaje: { nombre: string }) {
   router.push({
     path: '/caracteristicas',
@@ -55,7 +55,7 @@ function seleccionarPersonaje(personaje: { nombre: string }) {
   });
 }
 
-// Cambiar categoría
+
 function cambiarCategoria(categoria: string) {
   categoriaActual.value = categoria;
 }

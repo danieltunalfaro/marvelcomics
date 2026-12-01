@@ -27,7 +27,7 @@ const procesarFormulario = () => {
     return
   }
 
-  // Validar formato del correo
+
   const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
   if (!formatoCorreo.test(correo.value)) {

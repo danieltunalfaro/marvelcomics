@@ -1,7 +1,6 @@
-
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import type { Personaje } from './PersonajeCard.vue'
+import type { Personaje } from '../interfaces/Personaje'
 
 const props = defineProps<{
   personajeMultimedia: Personaje

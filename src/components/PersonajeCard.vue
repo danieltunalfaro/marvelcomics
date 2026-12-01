@@ -28,7 +28,7 @@ defineEmits<{
 
       <p class="alter-ego">{{ personaje.alterEgo }}</p>
 
-      <!-- NIVEL DE PODER -->
+
       <div class="power-level">
         <span class="power-label">Nivel de poder</span>
 
@@ -110,7 +110,7 @@ defineEmits<{
   margin-bottom: 12px;
 }
 
-/* NIVEL DE PODER */
+
 .power-level {
   display: flex;
   align-items: center;
@@ -142,7 +142,7 @@ defineEmits<{
   color: #ffc107;
 }
 
-/* BOTÓN */
+
 .details-btn {
   width: 100%;
   padding: 11px;

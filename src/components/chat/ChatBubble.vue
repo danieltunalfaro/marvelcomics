@@ -9,7 +9,7 @@ defineProps<Props>()
 </script>
 
 <template>
-  <!-- Mensaje propio -->
+
   <div v-if="itsMine" class="flex justify-end px-2 py-1">
     <div
       class="max-w-[85%] min-w-[100px] rounded-2xl rounded-br-sm
@@ -29,7 +29,7 @@ defineProps<Props>()
     </div>
   </div>
 
-  <!-- Mensaje recibido -->
+
   <div v-else class="flex justify-start px-2 py-1">
     <div
       class="max-w-[85%] min-w-[100px] rounded-2xl rounded-bl-sm

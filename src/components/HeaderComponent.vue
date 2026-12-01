@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { carrito } from '../constants/carrito'
 import { useSesion } from '../composables/useSesion'
+import logo from '../assets/logotienda.png'
 
 const route = useRoute()
 
@@ -12,25 +13,25 @@ const {
   cerrarSesion
 } = useSesion()
 
-// Estado del menú principal
+
 const menuAbierto = ref(false)
 
-// Estado del menú de editoriales
+
 const editorialesAbiertas = ref(false)
 
-// Cerrar los menús
+
 const cerrarMenu = () => {
   menuAbierto.value = false
   editorialesAbiertas.value = false
 }
 
-// Cerrar sesión
+
 const salirSesion = () => {
   cerrarSesion()
   cerrarMenu()
 }
 
-// Cerrar automáticamente al cambiar de ruta
+
 watch(
   () => route.fullPath,
   () => {
@@ -43,15 +44,14 @@ watch(
   <header class="header">
     <div class="contenedor">
 
-      <!-- LOGO -->
+
       <RouterLink to="/" class="logo" @click="cerrarMenu">
         <img
-          src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Marvel_Logo.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-          alt="Marvel"
+          :src="logo" alt="Universo de los Cómics"
         />
       </RouterLink>
 
-      <!-- BOTÓN MENÚ HAMBURGUESA -->
+
       <button
         type="button"
         class="btn-menu"
@@ -66,7 +66,7 @@ watch(
         <span></span>
       </button>
 
-      <!-- NAVEGACIÓN -->
+
       <nav
         id="menu-navegacion"
         class="navegacion"
@@ -82,7 +82,7 @@ watch(
           Inicio
         </RouterLink>
 
-        <!-- EDITORIALES -->
+
         <div
           class="dropdown"
           :class="{ 'dropdown-abierto': editorialesAbiertas }"
@@ -162,7 +162,7 @@ watch(
           Soporte
         </RouterLink>
 
-                <!-- CARRITO -->
+
         <RouterLink
           to="/carrito"
           class="carrito-nav"
@@ -176,7 +176,7 @@ watch(
           </span>
         </RouterLink>
 
-        <!-- INICIO DE SESIÓN -->
+
         <RouterLink
           v-if="!sesionIniciada"
           to="/login"
@@ -189,7 +189,7 @@ watch(
           <span class="icono-usuario">👤</span>
         </RouterLink>
 
-        <!-- USUARIO AUTENTICADO -->
+
       <div v-if="sesionIniciada" class="usuario-nav">
 
         <button class="btn-usuario">
@@ -221,7 +221,7 @@ watch(
 </template>
 
 <style scoped>
-/* HEADER GENERAL */
+
 
 .header {
   width: 100%;
@@ -242,7 +242,7 @@ watch(
   gap: 25px;
 }
 
-/* LOGO */
+
 
 .logo {
   display: flex;
@@ -256,7 +256,7 @@ watch(
   object-fit: contain;
 }
 
-/* NAVEGACIÓN */
+
 
 .navegacion {
   display: flex;
@@ -280,7 +280,7 @@ watch(
   color: #e62429;
 }
 
-/* BOTÓN HAMBURGUESA */
+
 
 .btn-menu {
   display: none;
@@ -306,7 +306,7 @@ watch(
   transition: .3s;
 }
 
-/* ANIMACIÓN DEL ICONO */
+
 
 .btn-menu.abierto span:first-child {
   transform: translateY(7px) rotate(45deg);
@@ -320,7 +320,7 @@ watch(
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* MENÚ DE EDITORIALES */
+
 
 .dropdown {
   position: relative;
@@ -368,7 +368,7 @@ watch(
   color: white;
 }
 
-/* BOTÓN DEL SUBMENÚ */
+
 
 .btn-dropdown {
   display: none;
@@ -392,7 +392,7 @@ watch(
   transform: rotate(225deg);
 }
 
-/* CARRITO */
+
 
 .carrito-nav {
   display: flex;
@@ -437,7 +437,7 @@ watch(
   justify-content: center;
 }
 
-/* INICIO DE SESIÓN */
+
 
 .icono-usuario-nav {
   display: flex;
@@ -458,7 +458,7 @@ watch(
   background-color: #b71c1c;
 }
 
-/* USUARIO AUTENTICADO */
+
 
 .usuario-nav {
   position: relative;
@@ -494,7 +494,7 @@ watch(
   background-color: #333;
 }
 
-/* DROPDOWN DE CERRAR SESIÓN */
+
 
 .dropdown-usuario {
   display: none;
@@ -528,7 +528,7 @@ watch(
   background-color: #b71c1c;
 }
 
-/* TABLETS Y CELULARES */
+
 
 @media (max-width: 900px) {
 
@@ -548,7 +548,7 @@ watch(
     margin-left: auto;
   }
 
-  /* MENÚ PRINCIPAL */
+
 
   .navegacion {
     display: none;
@@ -580,7 +580,7 @@ watch(
     background: #222;
   }
 
-  /* SUBMENÚ DE EDITORIALES */
+
 
   .dropdown {
     display: flex;
@@ -632,20 +632,20 @@ watch(
     padding: 12px 25px;
   }
 
-  /* CARRITO */
+
 
   .carrito-nav {
     align-self: flex-start;
     margin: 12px 10px;
   }
 
-  /* INICIO DE SESIÓN */
+
 
   .icono-usuario-nav {
     margin: 12px 10px;
   }
 
-  /* USUARIO AUTENTICADO */
+
 
   .usuario-nav {
     width: 100%;
@@ -663,7 +663,7 @@ watch(
     min-width: 170px;
   }
 
-  /* DROPDOWN DENTRO DEL MENÚ */
+
 
   .dropdown-usuario {
     position: static;
@@ -683,7 +683,7 @@ watch(
   }
 }
 
-/* CELULARES PEQUEÑOS */
+
 
 @media (max-width: 480px) {
 
