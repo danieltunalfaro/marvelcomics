@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+
 import FullCalendar from '@fullcalendar/vue3'
 import dayGridPlugin from '@fullcalendar/vue3/daygrid'
 import timeGridPlugin from '@fullcalendar/vue3/timegrid'
@@ -13,15 +14,8 @@ import '@fullcalendar/vue3/themes/classic/palette.css'
 
 import { estrenos } from '../constants/estrenos'
 
-interface EventoSeleccionado {
-  titulo: string
-  editorial: string
-  autor: string
-  fecha: string
-  imagen: string
-  precio: number
-  color: string
-}
+import type { EventoSeleccionado } from '../interfaces/EventoSeleccionado'
+import { obtenerColorEditorial } from '../utils/obtenerColorEditorial'
 
 const calendarioRef = ref<any>(null)
 
@@ -36,20 +30,8 @@ const companias = [
   'Image Comics'
 ]
 
-
-function obtenerColor(editorial: string): string {
-  const nombre = editorial.toLowerCase()
-
-  if (nombre.includes('marvel')) return '#e62429'
-  if (nombre.includes('dc')) return '#0476f2'
-  if (nombre.includes('image')) return '#f59e0b'
-
-  return '#71717a'
-}
-
-
 const eventos = estrenos.map((comic) => {
-  const color = obtenerColor(comic.editorial)
+  const color = obtenerColorEditorial(comic.editorial)
 
   return {
     id: String(comic.id),
@@ -69,13 +51,11 @@ const eventos = estrenos.map((comic) => {
   }
 })
 
-
 function filtrarCompania(compania: string) {
   companiaSeleccionada.value = compania
 
   calendarioRef.value?.getApi().refetchEvents()
 }
-
 
 function seleccionarEvento(info: any) {
   const evento = info.event
@@ -91,11 +71,9 @@ function seleccionarEvento(info: any) {
   }
 }
 
-
 function cerrarModal() {
   eventoSeleccionado.value = null
 }
-
 
 const opcionesCalendario = {
   plugins: [
@@ -125,46 +103,45 @@ const opcionesCalendario = {
     list: 'Lista'
   },
 
+  events: (
+    _fetchInfo: any,
+    successCallback: (eventos: any[]) => void
+  ) => {
+    const eventosFiltrados = eventos.filter((evento) => {
+      if (companiaSeleccionada.value === 'Todas') {
+        return true
+      }
 
-events: (
-  _fetchInfo: any,
-  successCallback: (eventos: any[]) => void
-) => {
-  const eventosFiltrados = eventos.filter((evento) => {
-    if (companiaSeleccionada.value === 'Todas') {
+      const editorial = evento.extendedProps.editorial.toLowerCase()
+
+      if (companiaSeleccionada.value === 'Marvel') {
+        return editorial.includes('marvel')
+      }
+
+      if (companiaSeleccionada.value === 'DC Comics') {
+        return editorial.includes('dc')
+      }
+
+      if (companiaSeleccionada.value === 'Image Comics') {
+        return editorial.includes('image')
+      }
+
       return true
-    }
+    })
 
-    const editorial = evento.extendedProps.editorial.toLowerCase()
+    const eventosConColor = eventosFiltrados.map((evento) => {
+      const color = obtenerColorEditorial(evento.extendedProps.editorial)
 
-    if (companiaSeleccionada.value === 'Marvel') {
-      return editorial.includes('marvel')
-    }
+      return {
+        ...evento,
+        backgroundColor: color,
+        borderColor: color,
+        textColor: '#ffffff'
+      }
+    })
 
-    if (companiaSeleccionada.value === 'DC Comics') {
-      return editorial.includes('dc')
-    }
-
-    if (companiaSeleccionada.value === 'Image Comics') {
-      return editorial.includes('image')
-    }
-
-    return true
-  })
-
-  const eventosConColor = eventosFiltrados.map((evento) => {
-    const color = obtenerColor(evento.extendedProps.editorial)
-
-    return {
-      ...evento,
-      backgroundColor: color,
-      borderColor: color,
-      textColor: '#ffffff'
-    }
-  })
-
-  successCallback(eventosConColor)
-},
+    successCallback(eventosConColor)
+  },
 
   height: 'auto',
   contentHeight: 650,
@@ -174,7 +151,7 @@ events: (
   eventClick: seleccionarEvento,
 
   eventDidMount: (info: any) => {
-    const color = obtenerColor(info.event.extendedProps.editorial)
+    const color = obtenerColorEditorial(info.event.extendedProps.editorial)
 
     info.el.style.setProperty('background-color', color, 'important')
     info.el.style.setProperty('border-color', color, 'important')
@@ -187,7 +164,6 @@ events: (
 <template>
   <div class="calendario">
 
-
     <div class="encabezado-calendario">
       <span class="etiqueta">UNIVERSO DEL CÓMIC</span>
 
@@ -199,7 +175,6 @@ events: (
         Consulta las próximas publicaciones de tus editoriales favoritas.
       </p>
     </div>
-
 
     <div class="leyenda">
       <div class="leyenda-item">
@@ -217,7 +192,6 @@ events: (
         <span>Image Comics</span>
       </div>
     </div>
-
 
     <div class="filtros-editorial">
 
@@ -244,7 +218,6 @@ events: (
 
     </div>
 
-
     <div class="contenedor-calendario">
 
       <div class="titulo-seccion">
@@ -260,7 +233,6 @@ events: (
       />
 
     </div>
-
 
     <div
       v-if="eventoSeleccionado"
@@ -337,8 +309,6 @@ events: (
   color: white;
 }
 
-
-
 .encabezado-calendario {
   max-width: 1200px;
   margin: 0 auto 40px;
@@ -366,8 +336,6 @@ events: (
   color: #999;
   font-size: 14px;
 }
-
-
 
 .leyenda {
   display: flex;
@@ -403,8 +371,6 @@ events: (
 .punto.image {
   background: #f59e0b;
 }
-
-
 
 .filtros-editorial {
   max-width: 1200px;
@@ -466,8 +432,6 @@ events: (
   color: #181818;
 }
 
-
-
 .contenedor-calendario {
   max-width: 1200px;
   margin: 0 auto;
@@ -489,8 +453,6 @@ events: (
   font-size: 23px;
   font-weight: 800;
 }
-
-
 
 :deep(.fc .fc-button-primary) {
   background: #e62429;
@@ -530,8 +492,6 @@ events: (
   border-radius: 4px;
   padding: 2px 4px;
 }
-
-
 
 .modal-fondo {
   position: fixed;
@@ -633,8 +593,6 @@ events: (
 .btn-cerrar:hover {
   background: #bd1e22;
 }
-
-
 
 @media (max-width: 700px) {
   .calendario {

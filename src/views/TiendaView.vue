@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+
 import { comics } from '../constants/comics'
 import { agregarAlCarrito } from '../constants/carrito'
 import { useSesion } from '../composables/useSesion'
@@ -8,7 +9,7 @@ const router = useRouter()
 
 const { sesionIniciada } = useSesion()
 
-const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
+function manejarAgregarAlCarrito(comic: typeof comics[number]) {
   agregarAlCarrito(comic)
 
   if (!sesionIniciada.value) {
@@ -22,7 +23,6 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
 }
 </script>
 
-
 <template>
   <div class="tienda">
 
@@ -30,7 +30,7 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
       <div>
         <h1>Tienda de Cómics</h1>
         <p>Explora y adquiere tus cómics favoritos</p>
-      </div>     
+      </div>
     </div>
 
     <div class="catalogo-tienda">
@@ -76,14 +76,12 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
 
             <h3>${{ comic.precio }} MXN</h3>
 
-
-              <button
-                type="button"
-                @click="manejarAgregarAlCarrito(comic)"
-              >
-                Añadir al carrito
-              </button>
-
+            <button
+              type="button"
+              @click="manejarAgregarAlCarrito(comic)"
+            >
+              Añadir al carrito
+            </button>
 
           </div>
 
@@ -104,7 +102,6 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   color: white;
 }
 
-
 .encabezado {
   display: flex;
   justify-content: space-between;
@@ -123,7 +120,6 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   color: #cccccc;
   margin: 0;
 }
-
 
 .carrito {
   display: flex;
@@ -145,13 +141,11 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   margin: 5px 0;
 }
 
-
 .catalogo-tienda {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
-
 
 .comic-card {
   background-color: #181818;
@@ -168,7 +162,6 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   border-color: #e62429;
 }
 
-
 .comic-imagen {
   width: 100%;
   height: 350px;
@@ -180,7 +173,6 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
   height: 100%;
   object-fit: contain;
 }
-
 
 .comic-informacion {
   padding: 20px;
@@ -205,7 +197,6 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
 .comic-informacion strong {
   color: white;
 }
-
 
 .comic-pie {
   margin-top: auto;
@@ -234,7 +225,6 @@ const manejarAgregarAlCarrito = (comic: typeof comics[number]) => {
 .comic-pie button:hover {
   background-color: #b71c1c;
 }
-
 
 @media (max-width: 900px) {
   .catalogo-tienda {
