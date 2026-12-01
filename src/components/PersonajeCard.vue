@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { Personaje } from '../interfaces/Personaje'
 
-defineProps<{
+const props = defineProps<{
   personaje: Personaje
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
   select: [personaje: Personaje]
 }>()
 </script>
@@ -14,20 +14,26 @@ defineEmits<{
   <article class="character-card">
     <div class="card-image-wrap">
       <img
-        :src="personaje.imagen"
-        :alt="`Imagen de ${personaje.nombre}`"
+        :src="props.personaje.imagen"
+        :alt="`Imagen de ${props.personaje.nombre}`"
         class="card-image"
       />
-      <span class="universe-tag">{{ personaje.universo }}</span>
+
+      <span class="universe-tag">
+        {{ props.personaje.universo }}
+      </span>
     </div>
 
     <div class="card-content">
-      <span class="card-category">{{ personaje.categoria }}</span>
+      <span class="card-category">
+        {{ props.personaje.categoria }}
+      </span>
 
-      <h3>{{ personaje.nombre }}</h3>
+      <h3>{{ props.personaje.nombre }}</h3>
 
-      <p class="alter-ego">{{ personaje.alterEgo }}</p>
-
+      <p class="alter-ego">
+        {{ props.personaje.alterEgo }}
+      </p>
 
       <div class="power-level">
         <span class="power-label">Nivel de poder</span>
@@ -36,7 +42,7 @@ defineEmits<{
           <span
             v-for="estrella in 5"
             :key="estrella"
-            :class="{ activa: estrella <= personaje.nivelPoder }"
+            :class="{ activa: estrella <= props.personaje.nivelPoder }"
           >
             ★
           </span>
@@ -45,7 +51,7 @@ defineEmits<{
 
       <button
         class="details-btn"
-        @click="$emit('select', personaje)"
+        @click="emit('select', props.personaje)"
       >
         Ver características →
       </button>
@@ -110,7 +116,6 @@ defineEmits<{
   margin-bottom: 12px;
 }
 
-
 .power-level {
   display: flex;
   align-items: center;
@@ -141,7 +146,6 @@ defineEmits<{
 .power-stars span.activa {
   color: #ffc107;
 }
-
 
 .details-btn {
   width: 100%;

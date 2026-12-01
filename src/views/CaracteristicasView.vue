@@ -11,13 +11,11 @@ import { imagePersonajes } from '../constants/imagePersonajes';
 const route = useRoute();
 const router = useRouter();
 
-
 const todosLosPersonajes = [
   ...personajes,
   ...dcPersonajes,
   ...imagePersonajes
 ];
-
 
 const personaje = computed(() => {
   const nombre = route.query.personaje;
@@ -31,39 +29,33 @@ const personaje = computed(() => {
   ) || null;
 });
 
+const compania = computed(() => {
+  const nombre = personaje.value?.nombre;
+
+  if (!nombre) {
+    return 'marvel';
+  }
+
+  if (personajes.some(p => p.nombre === nombre)) {
+    return 'marvel';
+  }
+
+  if (dcPersonajes.some(p => p.nombre === nombre)) {
+    return 'dc';
+  }
+
+  if (imagePersonajes.some(p => p.nombre === nombre)) {
+    return 'image';
+  }
+
+  return 'marvel';
+});
 
 function cerrarFicha() {
   router.push({
     path: '/catalogo',
     query: {
-      compania: obtenerCompania()
-    }
-  });
-}
-
-
-function obtenerCompania() {
-  if (personajes.some(p => p.nombre === personaje.value?.nombre)) {
-    return 'marvel';
-  }
-
-  if (dcPersonajes.some(p => p.nombre === personaje.value?.nombre)) {
-    return 'dc';
-  }
-
-  if (imagePersonajes.some(p => p.nombre === personaje.value?.nombre)) {
-    return 'image';
-  }
-
-  return 'marvel';
-}
-
-
-function irAMultimedia() {
-  router.push({
-    path: '/multimedia',
-    query: {
-      personaje: personaje.value?.nombre
+      compania: compania.value
     }
   });
 }
@@ -74,7 +66,6 @@ function irAMultimedia() {
     <Caracteristicas
       :personaje="personaje"
       @cerrar="cerrarFicha"
-      @ver-multimedia="irAMultimedia"
     />
   </div>
 </template>

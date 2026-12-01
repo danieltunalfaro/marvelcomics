@@ -2,7 +2,7 @@
 import PersonajeCard from './PersonajeCard.vue'
 import type { Personaje } from '../interfaces/Personaje'
 
-defineProps<{
+const props = defineProps<{
   personajes: Personaje[]
   categoriaActual: string
 }>()
@@ -18,7 +18,6 @@ const categorias = ['Todos', 'Héroe', 'Villano']
 <template>
   <section id="catalogo" class="catalogo-section">
 
-
     <div class="section-heading">
       <span class="section-label">DESCUBRE SUS HISTORIAS</span>
 
@@ -30,7 +29,6 @@ const categorias = ['Todos', 'Héroe', 'Villano']
       </p>
     </div>
 
-
     <div class="filters-container">
       <span class="filters-title">FILTRAR POR CATEGORÍA</span>
 
@@ -39,7 +37,7 @@ const categorias = ['Todos', 'Héroe', 'Villano']
           v-for="categoria in categorias"
           :key="categoria"
           class="filter-btn"
-          :class="{ selected: categoriaActual === categoria }"
+          :class="{ selected: props.categoriaActual === categoria }"
           @click="emit('cambiarCategoria', categoria)"
         >
           {{ categoria }}
@@ -47,16 +45,14 @@ const categorias = ['Todos', 'Héroe', 'Villano']
       </div>
     </div>
 
-
-    <div v-if="personajes.length > 0" class="character-grid">
+    <div v-if="props.personajes.length > 0" class="character-grid">
       <PersonajeCard
-        v-for="personaje in personajes"
+        v-for="personaje in props.personajes"
         :key="personaje.id"
         :personaje="personaje"
         @select="emit('seleccionar', $event)"
       />
     </div>
-
 
     <div v-else class="sin-resultados">
       <span>NO HAY PERSONAJES DISPONIBLES</span>
@@ -73,7 +69,6 @@ const categorias = ['Todos', 'Héroe', 'Villano']
   margin: 0 auto;
   padding: 20px 0 60px;
 }
-
 
 .section-heading {
   max-width: 650px;
@@ -100,7 +95,6 @@ const categorias = ['Todos', 'Héroe', 'Villano']
   line-height: 1.8;
   margin: 0;
 }
-
 
 .filters-container {
   display: flex;
@@ -146,13 +140,11 @@ const categorias = ['Todos', 'Héroe', 'Villano']
   background: rgba(230, 36, 41, 0.12);
 }
 
-
 .character-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
-
 
 .sin-resultados {
   padding: 60px 20px;
@@ -173,7 +165,6 @@ const categorias = ['Todos', 'Héroe', 'Villano']
   font-size: 12px;
   margin-top: 10px;
 }
-
 
 @media (max-width: 1000px) {
   .character-grid {

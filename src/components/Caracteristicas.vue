@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Personaje } from '../interfaces/Personaje'
 
-defineProps<{
+const props = defineProps<{
   personaje: Personaje | null
 }>()
 
@@ -13,58 +13,58 @@ const emit = defineEmits<{
 <template>
   <div class="contenedor-caracteristicas">
 
-    <div v-if="personaje" class="ficha">
+    <div v-if="props.personaje" class="ficha">
 
       <div class="imagen-personaje">
         <img
-          :src="personaje.imagen"
-          :alt="personaje.nombre"
+          :src="props.personaje.imagen"
+          :alt="props.personaje.nombre"
         />
       </div>
 
       <div class="informacion">
 
-        <h1>{{ personaje.nombre }}</h1>
+        <h1>{{ props.personaje.nombre }}</h1>
 
         <p class="descripcion">
-          {{ personaje.descripcion }}
+          {{ props.personaje.descripcion }}
         </p>
 
         <div class="datos">
 
           <div class="dato">
             <h3>Alter ego</h3>
-            <p>{{ personaje.alterEgo }}</p>
+            <p>{{ props.personaje.alterEgo }}</p>
           </div>
 
           <div class="dato">
             <h3>Categoría</h3>
-            <p>{{ personaje.categoria }}</p>
+            <p>{{ props.personaje.categoria }}</p>
           </div>
 
           <div class="dato">
             <h3>Universo</h3>
-            <p>{{ personaje.universo }}</p>
+            <p>{{ props.personaje.universo }}</p>
           </div>
 
           <div class="dato">
             <h3>Primera aparición</h3>
-            <p>{{ personaje.primeraAparicion }}</p>
+            <p>{{ props.personaje.primeraAparicion }}</p>
           </div>
 
           <div class="dato">
             <h3>Afiliación</h3>
-            <p>{{ personaje.afiliacion }}</p>
+            <p>{{ props.personaje.afiliacion }}</p>
           </div>
 
           <div class="dato">
             <h3>Debilidad</h3>
-            <p>{{ personaje.debilidad }}</p>
+            <p>{{ props.personaje.debilidad }}</p>
           </div>
 
           <div class="dato poderes">
             <h3>Poderes</h3>
-            <p>{{ personaje.poderes }}</p>
+            <p>{{ props.personaje.poderes }}</p>
           </div>
 
         </div>

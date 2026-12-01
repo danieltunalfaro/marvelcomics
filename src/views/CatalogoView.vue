@@ -8,18 +8,18 @@ import { personajes } from '../constants/personajes';
 import { dcPersonajes } from '../constants/dcPersonajes';
 import { imagePersonajes } from '../constants/imagePersonajes';
 
+import type { Personaje } from '../interfaces/Personaje';
+
 const route = useRoute();
 const router = useRouter();
 
 const categoriaActual = ref('Todos');
-
 
 const compania = computed(() => {
   return typeof route.query.compania === 'string'
     ? route.query.compania
     : 'marvel';
 });
-
 
 const personajesCompania = computed(() => {
   switch (compania.value) {
@@ -46,7 +46,7 @@ const personajesFiltrados = computed(() => {
 });
 
 
-function seleccionarPersonaje(personaje: { nombre: string }) {
+function seleccionarPersonaje(personaje: Personaje) {
   router.push({
     path: '/caracteristicas',
     query: {
@@ -54,7 +54,6 @@ function seleccionarPersonaje(personaje: { nombre: string }) {
     }
   });
 }
-
 
 function cambiarCategoria(categoria: string) {
   categoriaActual.value = categoria;
